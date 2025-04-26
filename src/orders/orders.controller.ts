@@ -1,0 +1,28 @@
+import { Controller, Get, Post, Param, Body, Delete } from '@nestjs/common';
+import { OrdersService } from './orders.service';
+import { Order } from '../entities/orders.enity'; // Adjust the path to your Order entity
+
+@Controller('orders')
+export class OrdersController {
+  constructor(private readonly ordersService: OrdersService) {}
+
+  @Get()
+  findAll(): Promise<Order[]> {
+    return this.ordersService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: number): Promise<Order> {
+    return this.ordersService.findOne(+id);
+  }
+
+  @Post()
+  create(@Body() order: Partial<Order>): Promise<Order> {
+    return this.ordersService.create(order);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: number): Promise<void> {
+    return this.ordersService.remove(+id);
+  }
+}
