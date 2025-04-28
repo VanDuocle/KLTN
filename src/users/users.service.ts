@@ -21,11 +21,18 @@ export class UsersService {
     }
     return user;
   }
-
-  create(user: Partial<User>): Promise<User> {
-    const newUser = this.usersRepository.create(user);
-    return this.usersRepository.save(newUser);
+  async findByEmail(email: string): Promise<User | undefined> {
+    const user = await this.usersRepository.findOne({ where: { email } });
+    return user ?? undefined;
   }
+
+  async create(user: Partial<User>): Promise<User> {
+    return this.usersRepository.save(user);
+  }
+  // create(user: Partial<User>): Promise<User> {
+  //   const newUser = this.usersRepository.create(user);
+  //   return this.usersRepository.save(newUser);
+  // }
 
   async remove(id: number): Promise<void> {
     await this.usersRepository.delete(id);

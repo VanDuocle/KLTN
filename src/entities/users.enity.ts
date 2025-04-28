@@ -1,6 +1,6 @@
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
-@Entity('users') // tên bảng chính xác trong PostgreSQL
+@Entity('users') 
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
