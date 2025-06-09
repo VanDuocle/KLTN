@@ -4,8 +4,11 @@ import {
   PrimaryGeneratedColumn,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
-import { User } from '../entities/users.enity'; // Adjust the path to your User entity
+import { User } from '../entities/users.enity';
+import { OrderItem } from './order_items.enity';
+import { Payment } from './payment.entity';
 
 @Entity('orders')
 export class Order {
@@ -24,4 +27,11 @@ export class Order {
   @ManyToOne(() => User)
   @JoinColumn({ name: 'user_id' })
   user: User;
+  @OneToMany(() => OrderItem, (item) => item.order, { cascade: true })
+  items: OrderItem[];
+  @OneToMany(() => OrderItem, (item) => item.order)
+  order_items: OrderItem[];
+
+  @OneToMany(() => Payment, (payment) => payment.order)
+  payments: Payment;
 }

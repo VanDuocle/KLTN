@@ -4,8 +4,10 @@ import {
   PrimaryGeneratedColumn,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 import { Category } from './categories.enity';
+import { OrderItem } from './order_items.enity';
 @Entity('products')
 export class Product {
   @PrimaryGeneratedColumn()
@@ -44,4 +46,8 @@ export class Product {
 
   @Column({ type: 'int', default: 0, nullable: true })
   view: number;
+  @OneToMany(() => OrderItem, (orderItem) => orderItem.product)
+  orderItems: OrderItem[];
+
+
 }

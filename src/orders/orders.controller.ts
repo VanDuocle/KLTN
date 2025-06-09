@@ -1,6 +1,18 @@
-import { Controller, Get, Post, Param, Body, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Param,
+  Body,
+  Delete,
+  UseGuards,
+  Request,
+  BadRequestException,
+  Put,
+} from '@nestjs/common';
 import { OrdersService } from './orders.service';
-import { Order } from '../entities/orders.enity'; // Adjust the path to your Order entity
+import { Order } from '../entities/orders.enity';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('orders')
 export class OrdersController {
@@ -11,18 +23,52 @@ export class OrdersController {
     return this.ordersService.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: number): Promise<Order> {
-    return this.ordersService.findOne(+id);
+  @Get('user/:userId')
+  findByUser(@Param('userId') userId: number): Promise<Order[]> {
+    return this.ordersService.findByUserId(+userId);
   }
 
-  @Post()
-  create(@Body() order: Partial<Order>): Promise<Order> {
-    return this.ordersService.create(order);
+  @Get(':id')
+  async findOne(@Param('id') idParam: string): Promise<Order> {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException(`Invalid ID: ${idParam}`);
+    }
+    return this.ordersService.findOne(id);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: number): Promise<void> {
-    return this.ordersService.remove(+id);
+  async remove(@Param('id') idParam: string): Promise<void> {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException(`Invalid ID: ${idParam}`);
+    }
+    return this.ordersService.remove(id);
   }
+
+  @Post()
+  @UseGuards(AuthGuard('jwt'))
+  create(
+    @Request() req: { user: { id: number } },
+    @Body() order: Partial<Order>,
+  ): Promise<Order> {
+    const userId = req.user.id;
+    return this.ordersService.create(order, userId);
+  }
+  @Put(':id')
+  @UseGuards(AuthGuard('jwt')) // nếu cần xác thực
+  async update(
+    @Param('id') idParam: string,
+    @Body() updateData: Partial<Order>,
+  ): Promise<Order> {
+    const id = parseInt(idParam, 10);
+    if (isNaN(id)) {
+      throw new BadRequestException(`Invalid ID: ${idParam}`);
+    }
+    return this.ordersService.update(id, updateData);
+  }
+  @Delete(':id')
+async removeOrder(@Param('id') id: number) {
+  return this.ordersService.remove(id);
+}
 }

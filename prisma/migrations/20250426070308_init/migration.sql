@@ -53,6 +53,26 @@ CREATE TABLE "users" (
 
     CONSTRAINT "users_pkey" PRIMARY KEY ("id")
 );
+CREATE TABLE "cart" (
+  "id" SERIAL PRIMARY KEY,
+  "user_id" INTEGER NOT NULL,
+  "updated_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+  CONSTRAINT "fk_cart_user" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE
+);
+CREATE TABLE "cart_items" (
+  "id" SERIAL PRIMARY KEY,
+  "cart_id" INTEGER NOT NULL,
+  "product_id" INTEGER NOT NULL,
+  "size" VARCHAR(50), -- nếu có thuộc tính size
+  "quantity" INTEGER NOT NULL,
+  "price" DOUBLE PRECISION,
+  "created_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+  CONSTRAINT "fk_cart_items_cart" FOREIGN KEY ("cart_id") REFERENCES "cart"("id") ON DELETE CASCADE,
+  CONSTRAINT "fk_cart_items_product" FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE
+);
+
 
 -- AddForeignKey
 ALTER TABLE "order_items" ADD CONSTRAINT "fk_order_items_order" FOREIGN KEY ("order_id") REFERENCES "orders"("id") ON DELETE NO ACTION ON UPDATE NO ACTION;

@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { OrderItemsService } from './order_items.service';
 import { OrderItem } from '../entities/order_items.enity';
+import { AddToCartDto } from 'src/auth/dto/add-to-cart.dto';
 
 @Controller('order_items')
 export class OrderItemsController {
@@ -41,4 +42,12 @@ export class OrderItemsController {
   remove(@Param('id') id: number): Promise<any> {
     return this.orderItemsService.remove(id);
   }
+  @Post('add-to-cart')
+  addToCart(@Body() dto: AddToCartDto): Promise<OrderItem> {
+    return this.orderItemsService.addToCart(dto);
+  }
+  @Delete(':id')
+  async removeOrderItem(@Param('id') id: number) {
+    return this.orderItemsService.remove(id);
+}
 }

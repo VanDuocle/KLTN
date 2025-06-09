@@ -7,6 +7,9 @@ import { CategoriesModule } from './categories/categories.module';
 import { OrdersModule } from './orders/orders.module';
 import { UsersModule } from './users/users.module';
 import { OrderItemsModule } from './order_items/order_items.module';
+import { AuthModule } from './auth/auth.module';
+import { PaymentsModule } from './payment/payments.module';
+
 
 @Module({
   imports: [
@@ -17,16 +20,20 @@ import { OrderItemsModule } from './order_items/order_items.module';
       username: 'postgres',
       password: 'postgres',
       database: 'shop',
-      autoLoadEntities: true,
       synchronize: false,
       logging: true,
-      entities: ['User, Product, Order, OrderItem, Category'],
+      entities: ['dist/entities/*.js'],
+      migrations: ['dist/migrations/*.js'],
+      migrationsRun: true,
+      autoLoadEntities: true,
     }),
     ProductModule,
     CategoriesModule,
     OrdersModule,
     OrderItemsModule,
     UsersModule,
+    AuthModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

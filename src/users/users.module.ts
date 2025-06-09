@@ -1,13 +1,14 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { User } from '../entities/users.enity'; // Adjust the path to your User entity
+import { User } from '../entities/users.enity';
 import { UsersService } from './users.service';
 import { UsersController } from './users.controller';
+import { Cart } from 'src/entities/cart.enity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User])],
+  imports: [TypeOrmModule.forFeature([User, Cart])],
   providers: [UsersService],
   controllers: [UsersController],
-  exports: [TypeOrmModule],
+  exports: [UsersService],
 })
 export class UsersModule {}
