@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from '../entities/users.enity';
 import { Repository } from 'typeorm';
@@ -15,7 +15,19 @@ export class UsersService {
   findOne(id: number): Promise<User | null> {
     return this.repo.findOne({
       where: { id },
-      select: ['id', 'email', 'name', 'role', 'thumbnail'],
+      select: [
+      'id',
+      'email',
+      'name',
+      'role',
+      'thumbnail',
+      'phone',
+      'gender',
+      'birthDate',
+      'city',
+      'district',
+      'address',
+    ],
     });
   }
 
@@ -70,4 +82,21 @@ export class UsersService {
     user.password = dto.newPassword;
     return this.repo.save(user);
 }
+  async updateRole(id: number, role: string): Promise<User> {
+  const user = await this.repo.findOneBy({ id });
+    if (!user) throw new NotFoundException('User not found');
+
+  user.role = role;
+    return this.repo.save(user);
+}
+  async updateUser(id: number, updateData: Partial<User>): Promise<User> {
+    const user = await this.findOne(id);
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    Object.assign(user, updateData);
+    return this.repo.save(user);
+  }
+
+
 }

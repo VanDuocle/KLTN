@@ -6,8 +6,10 @@ import {
   UpdateDateColumn,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 import { Order } from './orders.enity';
+import { PurchasedItem } from './purchased-item.entity';
 
 @Entity('payments')
 export class Payment {
@@ -60,4 +62,7 @@ export class Payment {
   @ManyToOne(() => Order, (order) => order.payments)
   @JoinColumn({ name: 'order_id' })
   order: Order;
+  @OneToMany(() => PurchasedItem, (item) => item.payment)
+  purchasedItems: PurchasedItem[];
+  
 }

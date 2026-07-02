@@ -4,4 +4,5 @@ export class AddToCartDto {
   price: number;
   quantity: number;
   size: string;
+  color: string;
 }

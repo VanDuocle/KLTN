@@ -35,6 +35,10 @@ export class OrderItem {
   @Column()
   size: string;
 
+  @Column({ nullable: true }) // ✅ thêm color
+  color: string;
+
+
   @Column({ default: false })
   isOrdered: boolean;
 

@@ -46,8 +46,12 @@ export class OrderItemsController {
   addToCart(@Body() dto: AddToCartDto): Promise<OrderItem> {
     return this.orderItemsService.addToCart(dto);
   }
-  @Delete(':id')
-  async removeOrderItem(@Param('id') id: number) {
-    return this.orderItemsService.remove(id);
-}
+  // @Delete(':id')
+  // async removeOrderItem(@Param('id') id: number) {
+  //   return this.orderItemsService.remove(id);
+  // }
+  @Delete('user/:userId')
+  removeAllByUser(@Param('userId') userId: number) {
+    return this.orderItemsService.removeAllByUser(userId);
+  }
 }

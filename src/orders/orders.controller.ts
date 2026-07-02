@@ -28,6 +28,13 @@ export class OrdersController {
     return this.ordersService.findByUserId(+userId);
   }
 
+  @UseGuards(AuthGuard('jwt'))
+  @Get('my')
+  getMyOrders(@Request() req: { user: { id: number } }) {
+    const userId = req.user.id;
+    return this.ordersService.findByUserId(userId);
+  }
+
   @Get(':id')
   async findOne(@Param('id') idParam: string): Promise<Order> {
     const id = parseInt(idParam, 10);
@@ -55,8 +62,9 @@ export class OrdersController {
     const userId = req.user.id;
     return this.ordersService.create(order, userId);
   }
+
   @Put(':id')
-  @UseGuards(AuthGuard('jwt')) // nếu cần xác thực
+  @UseGuards(AuthGuard('jwt'))
   async update(
     @Param('id') idParam: string,
     @Body() updateData: Partial<Order>,
@@ -67,8 +75,5 @@ export class OrdersController {
     }
     return this.ordersService.update(id, updateData);
   }
-  @Delete(':id')
-async removeOrder(@Param('id') id: number) {
-  return this.ordersService.remove(id);
-}
+
 }

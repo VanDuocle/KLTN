@@ -9,6 +9,7 @@ import {
 import { User } from '../entities/users.enity';
 import { OrderItem } from './order_items.enity';
 import { Payment } from './payment.entity';
+import { PurchasedItem } from './purchased-item.entity';
 
 @Entity('orders')
 export class Order {
@@ -33,5 +34,8 @@ export class Order {
   order_items: OrderItem[];
 
   @OneToMany(() => Payment, (payment) => payment.order)
-  payments: Payment;
+  payments: Payment[];
+
+  @OneToMany(() => PurchasedItem, (item) => item.order, { cascade: true })
+  purchased_items: PurchasedItem[];
 }
